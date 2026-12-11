@@ -1,0 +1,9 @@
+{
+  "--install --add-users` from a sites folder (dev, test, sandboxes, demos): Immich v3.4.2, its server,": "--install --add-users` من مجلد مواقع (dev, test, sandboxes, demos): Immich v3.4.2، وخادمه،",
+  "` sets up webship-js with the step pack @webship-js/immich-steps on such a library: its steps sign in": "` يُعدّ webship-js مع حزمة الخطوات @webship-js/immich-steps على مكتبة كهذه: خطواتها تسجّل الدخول",
+  "`bash cmd-immich-project.sh": "`bash cmd-immich-project.sh",
+  "`bash cmd-tools-testing.sh": "`bash cmd-tools-testing.sh",
+  "its Postgres with the vector extensions and valkey, each pinned by digest, machine learning off, at https://": "وPostgres الخاص به مع امتدادات المتجهات وvalkey، كلٌّ منها مثبّت بـ digest، والتعلّم الآلي معطّل، على https://",
+  "The photos are the project's": "الصور في مجلد المشروع",
+  "Immich": "Immich"
+}
