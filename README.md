@@ -2,6 +2,10 @@
 
 # @webship.co/workspace-immich
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship.co/workspace-immich) · [GitHub](https://github.com/webship/workspace-immich) · [Issues](https://github.com/webship/workspace-immich/issues) · [Releases](https://github.com/webship/workspace-immich/releases) · [Docs](https://webship.co/docs/webship-workspace/1.0.x/plugins/immich) · [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x)
+<!-- links:end -->
+
 Immich for the [Webship Workspace](https://github.com/webship/workspace) dashboard. It brings:
 
 - a builder that makes an Immich photo library from its release and serves it from containers of its own;
@@ -19,7 +23,7 @@ The workspace is container-based (DDEV by default). A library is a row like any 
 
 The builder builds on DDEV by default, and with `--runtime` on Docker Compose, Podman or a Kubernetes cluster: see [Runtimes](#runtimes). It needs Webship Workspace 1.0.42 or newer, the core with the database hook (webship/workspace#937), and says so on an older one before it makes anything.
 
-## Use it
+## Install
 
 ```bash
 cd ~/workspace
@@ -28,6 +32,8 @@ bash core/scripts/plugins.sh --activate immich --with-needs    # plugins.immich 
 bash core/scripts/plugins.sh --install immich                  # the builder, functions, args, AI items, its settings file
 bash core/scripts/plugins.sh --configure immich                # its settings: the version check, the map
 ```
+
+Or the same steps with the core's command line, from the workspace: `webship-workspace plugin require immich --with-needs`, then `plugin activate`, `plugin install` (and `plugin configure`) with the same name.
 
 The same four steps are buttons on the dashboard's **Settings → Plugins** page. `--install` is idempotent.
 `--uninstall` removes what it placed; an AI item you edited stays.
@@ -95,6 +101,17 @@ The `workspacePlugin` block in `package.json` is the manifest the installer read
 | Accounts | WP-CLI | The library's API: the first admin through admin-sign-up, the user through the admin API, both past the first-run wizard |
 | Backup and Restore | DDEV's `export-db` and `import-db` | The plugin's database hook: pg_dump and psql in the library's Postgres, the way Immich backs itself up |
 | Testing | The WordPress pack | The Immich pack, which names a photo by the date it was taken and reads the library's messages by their text |
+
+## Users and roles
+
+The accounts the plugin makes on a site, the ones a scenario signs in as, each with a real role of Immich (the build makes them with its own tools).
+
+| User | Role in Immich | What they can do |
+| --- | --- | --- |
+| `admin` | admin | Server settings, users, libraries |
+| `user` | user | Own photos, albums, sharing |
+
+Roles as Immich documents them: https://docs.immich.app/administration/user-management
 
 ## The commands
 
